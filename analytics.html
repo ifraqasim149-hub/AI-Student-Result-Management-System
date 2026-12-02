@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result Analytics</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #ccc;
+        }
+
+        h1, h2 {
+            color: #174a7e;
+            text-align: center;
+        }
+
+        .chart-card {
+            background: #f5f8fc;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        .grade-row {
+            display: flex;
+            align-items: center;
+            margin: 18px 0;
+            gap: 12px;
+        }
+
+        .grade {
+            width: 25px;
+            font-weight: bold;
+        }
+
+        .bar-bg {
+            flex: 1;
+            background: #ddd;
+            height: 25px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .bar {
+            background: #174a7e;
+            height: 100%;
+        }
+
+        .count {
+            width: 30px;
+            text-align: right;
+        }
+
+        .pass {
+            background: #198754;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .fail {
+            background: #dc3545;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .home-btn {
+            display: inline-block;
+            background: #174a7e;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Result Analytics</h1>
+
+    <div class="chart-card">
+        <h2>Grade Distribution</h2>
+
+        {% set total = grades.values() | sum %}
+
+        {% for grade, count in grades.items() %}
+
+        <div class="grade-row">
+
+            <div class="grade">{{ grade }}</div>
+
+            <div class="bar-bg">
+                <div class="bar"
+                     <div class="bar"
+     data-width="{{ (count / total * 100) if total else 0 }}">>
+                </div>
+            </div>
+
+            <div class="count">{{ count }}</div>
+
+        </div>
+
+        {% endfor %}
+    </div>
+
+    <div class="chart-card">
+        <h2>Pass and Fail Analysis</h2>
+
+        <div class="summary">
+
+            <div class="pass">
+                <h2>{{ passed }}</h2>
+                <p>Passed Students</p>
+            </div>
+
+            <div class="fail">
+                <h2>{{ failed }}</h2>
+                <p>Failed Students</p>
+            </div>
+
+        </div>
+    </div>
+
+    <center>
+        <a href="/" class="home-btn">Back to Dashboard</a>
+    </center>
+
+</div>
+<script>
+    document.querySelectorAll(".bar").forEach(function(bar) {
+        bar.style.width = bar.dataset.width + "%";
+    });
+</script>
+</body>
+</html>

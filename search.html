@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Student</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            text-align: center;
+            padding: 40px;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px #ccc;
+        }
+        input {
+            padding: 12px;
+            width: 80%;
+            margin: 10px;
+        }
+        button {
+            padding: 12px 25px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .result {
+            margin-top: 20px;
+            text-align: left;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Search Student</h1>
+
+    <form method="POST">
+        <input type="text" name="search"
+               placeholder="Enter name or roll number" required>
+        <br>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if student %}
+    <div class="result">
+        <h2>Student Result</h2>
+        <p><b>Name:</b> {{ student['name'] }}</p>
+        <p><b>Roll No:</b> {{ student['roll_no'] }}</p>
+        <p><b>Previous Marks 1:</b> {{ student['marks1'] }}</p>
+        <p><b>Previous Marks 2:</b> {{ student['marks2'] }}</p>
+        <p><b>Predicted Marks:</b> {{ student['predicted_marks'] }}</p>
+        <p><b>Grade:</b> {{ student['grade'] }}</p>
+    </div>
+    {% endif %}
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <br>
+    <a href="/">Back to Home</a>
+</div>
+
+</body>
+</html>

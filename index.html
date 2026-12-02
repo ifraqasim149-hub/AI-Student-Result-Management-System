@@ -1,0 +1,236 @@
+ 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Student Result Management</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #ccc;
+        }
+
+        h1 {
+            color: #174a7e;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .card {
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            color: white;
+            background: #174a7e;
+        }
+
+        .card h2 {
+            font-size: 30px;
+            margin: 10px 0;
+        }
+
+        .card p {
+            margin: 0;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        input {
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            background: #174a7e;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0e355d;
+        }
+
+        .result {
+            background: #e4f5e9;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .nav-button {
+            display: block;
+            text-align: center;
+            background: #198754;
+            color: white;
+            padding: 12px;
+            margin-top: 12px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .nav-button:hover {
+            background: #146c43;
+        }
+
+        @media (max-width: 600px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Student Result Management System</h1>
+<div style="text-align:center; margin:20px 0;">
+    <a href="/analytics"
+       style="background:#174a7e;
+              color:white;
+              padding:12px 25px;
+              text-decoration:none;
+              border-radius:6px;">
+        View Result Analytics
+    </a>
+</div>
+
+<div style="text-align:center; margin:20px 0;">
+
+    <a href="/students"
+       style="background:#198754; color:white;
+       padding:12px 25px; text-decoration:none;
+       border-radius:6px; margin:5px;">
+        All Students
+    </a>
+
+    <a href="/search"
+       style="background:#e09b20; color:white;
+       padding:12px 25px; text-decoration:none;
+       border-radius:6px; margin:5px;">
+        Search Student
+    </a>
+
+</div>
+
+    <p class="subtitle">
+        Smart Student Performance Prediction Dashboard
+    </p>
+
+    <!-- Dashboard Statistics -->
+    <div class="dashboard">
+
+        <div class="card">
+            <p>Total Students</p>
+            <h2>{{ stats.total_students }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Average Predicted Marks</p>
+            <h2>{{ stats.average_marks }}/20</h2>
+        </div>
+
+        <div class="card">
+            <p>Passed Students</p>
+            <h2>{{ stats.passed_students }}</h2>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h2>Predict Student Result</h2>
+
+    <p>Enter student information and previous marks.</p>
+
+    <form method="POST">
+
+        <input type="text" name="name"
+               placeholder="Student Name" required>
+
+        <input type="text" name="roll_no"
+               placeholder="Roll Number" required>
+
+        <input type="number" name="marks1"
+               placeholder="Previous Marks 1"
+               min="0" max="20" step="0.1" required>
+
+        <input type="number" name="marks2"
+               placeholder="Previous Marks 2"
+               min="0" max="20" step="0.1" required>
+
+        <button type="submit">
+            Predict Student Result
+        </button>
+
+    </form>
+
+    <!-- Prediction Result -->
+    {% if prediction %}
+    <div class="result">
+
+        <h2>AI Prediction Result</h2>
+
+        <p>Student: {{ prediction.name }}</p>
+
+        <p>Roll Number: {{ prediction.roll_no }}</p>
+
+        <p>Predicted Marks: {{ prediction.marks }}/20</p>
+
+        <p>Predicted Grade: {{ prediction.grade }}</p>
+
+    </div>
+    {% endif %}
+
+    <!-- Error Message -->
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <!-- Navigation Buttons -->
+    <a href="/students" class="nav-button">
+        View All Students
+    </a>
+
+    <a href="/search" class="nav-button">
+        Search Student
+    </a>
+
+</div>
+
+</body>
+</html>
